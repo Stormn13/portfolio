@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Akshat Sharma</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --ocean-dark: #373B44;
+      --ocean-blue: #4286f4;
+      --glass-bg: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.12);
+      --text-primary: #f0f4ff;
+      --text-muted: rgba(200,215,255,0.72);
+      --accent-glow: rgba(66,134,244,0.45);
+    }
+
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    body {
+      background: #373B44;
+      background: -webkit-linear-gradient(to right, #4286f4, #373B44);
+      background: linear-gradient(to right, #4286f4, #373B44);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Animated mesh overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 30%, rgba(66,134,244,0.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 90% 70%, rgba(55,59,68,0.55) 0%, transparent 55%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(66,134,244,0.08) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Floating particles */
+    .particles {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(66,134,244,0.3);
+      animation: drift linear infinite;
+    }
+    .particle:nth-child(1)  { width:3px;  height:3px;  left:8%;   animation-duration:18s; animation-delay:0s;   opacity:.7; }
+    .particle:nth-child(2)  { width:5px;  height:5px;  left:22%;  animation-duration:24s; animation-delay:-4s;  opacity:.5; }
+    .particle:nth-child(3)  { width:2px;  height:2px;  left:38%;  animation-duration:20s; animation-delay:-9s;  opacity:.9; }
+    .particle:nth-child(4)  { width:4px;  height:4px;  left:55%;  animation-duration:27s; animation-delay:-2s;  opacity:.6; }
+    .particle:nth-child(5)  { width:3px;  height:3px;  left:70%;  animation-duration:22s; animation-delay:-14s; opacity:.8; }
+    .particle:nth-child(6)  { width:6px;  height:6px;  left:85%;  animation-duration:30s; animation-delay:-7s;  opacity:.4; }
+    .particle:nth-child(7)  { width:2px;  height:2px;  left:14%;  animation-duration:16s; animation-delay:-11s; opacity:.7; }
+    .particle:nth-child(8)  { width:4px;  height:4px;  left:46%;  animation-duration:25s; animation-delay:-5s;  opacity:.5; }
+
+    @keyframes drift {
+      0%   { transform: translateY(110vh) translateX(0px);   opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 1; }
+      100% { transform: translateY(-10vh)  translateX(30px);  opacity: 0; }
+    }
+
+    /* Main hero container */
+    .hero {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 3rem 2rem 4rem;
+      max-width: 900px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* Decorative line above name */
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 1.6rem;
+      opacity: 0;
+      animation: fadeUp 0.8s ease forwards 0.2s;
+    }
+    .eyebrow-line {
+      width: 48px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, rgba(66,134,244,0.8));
+    }
+    .eyebrow-line.right {
+      background: linear-gradient(to left, transparent, rgba(66,134,244,0.8));
+    }
+    .eyebrow-text {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(130,170,255,0.8);
+    }
+
+    /* Name */
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.4rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.45s;
+      text-shadow: 0 4px 40px rgba(66,134,244,0.4), 0 0 80px rgba(66,134,244,0.15);
+    }
+    .hero-name span {
+      background: linear-gradient(135deg, #a8c8ff 0%, #4286f4 50%, #7eb3ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Description */
+    .hero-desc {
+      font-size: clamp(0.95rem, 2.2vw, 1.2rem);
+      font-weight: 300;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 560px;
+      margin-bottom: 3.4rem;
+      opacity: 0;
+      animation: fadeUp 0.9s ease forwards 0.7s;
+      letter-spacing: 0.015em;
+    }
+
+    /* Tabs row */
+    .tabs-row {
+      display: flex;
+      gap: 1.1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 1s ease forwards 0.95s;
+    }
+
+    .tab {
+      position: relative;
+      cursor: pointer;
+      padding: 1.35rem 2rem 1.3rem;
+      min-width: 180px;
+      border-radius: 18px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text-primary);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.55rem;
+      transition: transform 0.3s cubic-bezier(.34,1.56,.64,1),
+                  background 0.3s ease,
+                  border-color 0.3s ease,
+                  box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    /* Shimmer sweep on hover */
+    .tab::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.07), transparent);
+      transition: left 0.5s ease;
+    }
+    .tab:hover::before { left: 100%; }
+
+    /* Glow ring */
+    .tab::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(66,134,244,0.6), rgba(66,134,244,0));
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: -1;
+    }
+    .tab:hover::after { opacity: 1; }
+
+    .tab:hover {
+      transform: translateY(-6px) scale(1.03);
+      background: rgba(66,134,244,0.14);
+      border-color: rgba(66,134,244,0.5);
+      box-shadow: 0 20px 50px rgba(66,134,244,0.25), 0 4px 16px rgba(0,0,0,0.3);
+    }
+    .tab:active { transform: translateY(-2px) scale(1.01); }
+
+    .tab-icon {
+      font-size: 2rem;
+      line-height: 1;
+      filter: drop-shadow(0 0 8px rgba(66,134,244,0.6));
+      transition: transform 0.3s ease;
+    }
+    .tab:hover .tab-icon { transform: scale(1.15) rotate(-4deg); }
+
+    .tab-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .tab-sub {
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: rgba(160,195,255,0.65);
+      letter-spacing: 0.04em;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Modal overlay */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20,24,35,0.75);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: rgba(35,42,60,0.92);
+      border: 1px solid rgba(66,134,244,0.25);
+      border-radius: 24px;
+      padding: 2.5rem 2.8rem;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      transform: translateY(24px) scale(0.96);
+      transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(66,134,244,0.1);
+    }
+    .modal-overlay.active .modal { transform: translateY(0) scale(1); }
+
+    .modal-icon { font-size: 2.8rem; margin-bottom: 1rem; }
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.7rem;
+    }
+    .modal-body {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 1.6rem;
+    }
+    .modal-close {
+      background: linear-gradient(135deg, #4286f4, #2563c4);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.7rem 2rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      letter-spacing: 0.04em;
+    }
+    .modal-close:hover { opacity: 0.85; transform: scale(1.04); }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .tabs-row { flex-direction: column; align-items: center; }
+      .tab { min-width: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles">
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+  </div>
+
+  <!-- Hero section -->
+  <section class="hero">
+
+    <div class="hero-eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Portfolio</span>
+      <span class="eyebrow-line right"></span>
+    </div>
+
+    <h1 class="hero-name">Hi, I am <span>Akshat Sharma</span></h1>
+
+    <p class="hero-desc">
+      A passionate creator who bridges the worlds of embedded systems, interactive experiences,
+      and visual storytelling — building things that feel as good as they work.
+    </p>
+
+    <!-- Tabs -->
+    <div class="tabs-row">
+
+      <div class="tab" onclick="openModal('iot')">
+        <span class="tab-icon">📡</span>
+        <span class="tab-title">IoT</span>
+        <span class="tab-sub">Embedded Systems<br>& Connected Devices</span>
+      </div>
+
+      <div class="tab" onclick="openModal('gamedev')">
+        <span class="tab-icon">🎮</span>
+        <span class="tab-title">Game Dev</span>
+        <span class="tab-sub">Interactive Worlds<br>& Game Design</span>
+      </div>
+
+      <div class="tab" onclick="openModal('creative')">
+        <span class="tab-icon">🎬</span>
+        <span class="tab-title">Creative</span>
+        <span class="tab-sub">Video Editing<br>& Photo Editing</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+    <div class="modal" id="modal">
+      <div class="modal-icon" id="modal-icon"></div>
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-body" id="modal-body"></div>
+      <button class="modal-close" onclick="closeModalDirect()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    const content = {
+      iot: {
+        icon: '📡',
+        title: 'IoT & Embedded Systems',
+        body: 'Designing and building connected devices, sensor networks, and smart hardware solutions. From microcontroller programming to cloud-integrated systems — making the physical world intelligent.'
+      },
+      gamedev: {
+        icon: '🎮',
+        title: 'Game Development',
+        body: 'Crafting interactive experiences with a focus on gameplay feel, world-building, and mechanics. Exploring everything from 2D indie games to 3D interactive simulations.'
+      },
+      creative: {
+        icon: '🎬',
+        title: 'Creative Production',
+        body: 'Telling compelling stories through dynamic video editing and striking photo retouching. Colour grading, motion design, compositing — turning raw footage into polished visual art.'
+      }
+    };
+
+    function openModal(key) {
+      const d = content[key];
+      document.getElementById('modal-icon').textContent = d.icon;
+      document.getElementById('modal-title').textContent = d.title;
+      document.getElementById('modal-body').textContent  = d.body;
+      document.getElementById('modal-overlay').classList.add('active');
+    }
+
+    function closeModal(e) {
+      if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+    }
+
+    function closeModalDirect() {
+      document.getElementById('modal-overlay').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModalDirect();
+    });
+  </script>
+</body>
+</html>
