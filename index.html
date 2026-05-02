@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Akshat Sharma</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="project-styles.css"/>
 </head>
 <body>
 
@@ -46,7 +46,10 @@
       <span class="eyebrow-line right"></span>
     </div>
 
-    <h1 class="hero-name">Hi, I am <span>Akshat Sharma</span></h1>
+    <h1 class="hero-name">
+      <span class="hero-intro">Hi, I am</span>
+      <span>Akshat Sharma</span>
+    </h1>
 
     <p class="hero-desc">
       A passionate creator who bridges the worlds of embedded systems, interactive experiences,
@@ -76,6 +79,12 @@
 
     </div>
   </section>
+
+  <!-- Hero Image Background -->
+  <div class="hero-image-bg"></div>
+
+  <!-- Hero Image -->
+  <img src="hero.png" alt="hero" class="hero-image" />
 
   <!-- Modal -->
   <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
