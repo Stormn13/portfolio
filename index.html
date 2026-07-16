@@ -86,122 +86,35 @@
   <!-- Hero Image -->
   <img src="hero.png" alt="hero" class="hero-image" />
 
-  <!-- Modal -->
-  <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
-    <div class="modal" id="modal">
-      <div class="modal-icon" id="modal-icon"></div>
-      <div class="modal-title" id="modal-title"></div>
-      <div class="modal-body" id="modal-body"></div>
-      <button class="modal-close" onclick="closeModalDirect()">Close</button>
+  <!-- Creative Choice Modal -->
+  <div class="modal-overlay" id="creative-modal" onclick="closeCreativeModal(event)">
+    <div class="modal">
+      <div class="modal-icon">🎬</div>
+      <div class="modal-title">Creative Portfolio</div>
+      <div class="modal-body">Choose your creative field:</div>
+      <div class="creative-choices">
+        <a href="creative-video.html" class="creative-choice">
+          <span class="choice-icon">🎥</span>
+          <span class="choice-label">Video Editing</span>
+        </a>
+        <a href="creative-photo.html" class="creative-choice">
+          <span class="choice-icon">📷</span>
+          <span class="choice-label">Photo Editing</span>
+        </a>
+      </div>
+      <button class="modal-close" onclick="closeCreativeModalDirect()">Cancel</button>
     </div>
   </div>
 
   <script>
-    const content = {
-      iot: {
-        icon: '📡',
-        title: 'IoT & Embedded Systems',
-        body: 'Designing and building connected devices, sensor networks, and smart hardware solutions. From microcontroller programming to cloud-integrated systems — making the physical world intelligent.'
-      },
-      gamedev: {
-        icon: '🎮',
-        title: 'Game Development',
-        body: 'Crafting interactive experiences with a focus on gameplay feel, world-building, and mechanics. Exploring everything from 2D indie games to 3D interactive simulations.'
-      },
-      creative: {
-        icon: '🎬',
-        title: 'Creative Production',
-        body: 'Telling compelling stories through dynamic video editing and striking photo retouching. Colour grading, motion design, compositing — turning raw footage into polished visual art.'
-      }
-    };
-
-    function openModal(key) {
-      const d = content[key];
-      document.getElementById('modal-icon').textContent = d.icon;
-      document.getElementById('modal-title').textContent = d.title;
-      document.getElementById('modal-body').textContent  = d.body;
-      document.getElementById('modal-overlay').classList.add('active');
-    }
-
-    function closeModal(e) {
-      if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
-    }
-
-    function closeModalDirect() {
-      document.getElementById('modal-overlay').classList.remove('active');
-    }
-
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModalDirect();
-    });
-
-    // Navigation section click handling
-    document.querySelectorAll('.nav-section').forEach(section => {
-      section.addEventListener('click', () => {
-        const key = section.dataset.section;
-        if (key) {
-          openModal(key);
-        }
-      });
-    });
-
-    // Creative modal handling for nav
-    document.querySelectorAll('.nav-section[data-section="creative"]').forEach(section => {
-      section.style.cursor = 'pointer';
-    });
-
     // Open creative modal function
     function openCreativeModal() {
       document.getElementById('creative-modal').classList.add('active');
     }
-  </script>
 
-  <!-- Creative Choice Modal -->
-  <div class="modal-overlay" id="creative-modal" onclick="closeCreativeModal(event)">
-    <div class="modal">
-      <div class="modal-icon">🎬</div>
-      <div class="modal-title">Creative Portfolio</div>
-      <div class="modal-body">Choose your creative field:</div>
-      <div class="creative-choices">
-        <a href="creative-video.html" class="creative-choice">
-          <span class="choice-icon">🎥</span>
-          <span class="choice-label">Video Editing</span>
-        </a>
-        <a href="creative-photo.html" class="creative-choice">
-          <span class="choice-icon">📷</span>
-          <span class="choice-label">Photo Editing</span>
-        </a>
-      </div>
-      <button class="modal-close" onclick="closeCreativeModalDirect()">Cancel</button>
-    </div>
-  </div>
-
-  <!-- Creative Choice Modal -->
-  <div class="modal-overlay" id="creative-modal" onclick="closeCreativeModal(event)">
-    <div class="modal">
-      <div class="modal-icon">🎬</div>
-      <div class="modal-title">Creative Portfolio</div>
-      <div class="modal-body">Choose your creative field:</div>
-      <div class="creative-choices">
-        <a href="creative-video.html" class="creative-choice">
-          <span class="choice-icon">🎥</span>
-          <span class="choice-label">Video Editing</span>
-        </a>
-        <a href="creative-photo.html" class="creative-choice">
-          <span class="choice-icon">📷</span>
-          <span class="choice-label">Photo Editing</span>
-        </a>
-      </div>
-      <button class="modal-close" onclick="closeCreativeModalDirect()">Cancel</button>
-    </div>
-  </div>
-
-  <script>
-    // Creative modal handling
+    // Creative modal handling for nav
     document.querySelectorAll('.nav-section[data-section="creative"]').forEach(section => {
-      section.addEventListener('click', () => {
-        document.getElementById('creative-modal').classList.add('active');
-      });
+      section.addEventListener('click', openCreativeModal);
     });
 
     function closeCreativeModal(e) {

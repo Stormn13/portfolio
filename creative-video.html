@@ -28,7 +28,7 @@
     <div class="nav-sections">
       <a href="iot.html" class="nav-section">IoT</a>
       <a href="gamedev.html" class="nav-section">Game Dev</a>
-      <a href="creative-video.html" class="nav-section active">Creative</a>
+      <span class="nav-section active" data-section="creative">Creative</span>
     </div>
     
     <div class="nav-contacts">
@@ -109,5 +109,48 @@
 
   </main>
 
+  <!-- Creative Choice Modal -->
+  <div class="modal-overlay" id="creative-modal" onclick="closeCreativeModal(event)">
+    <div class="modal">
+      <div class="modal-icon">🎬</div>
+      <div class="modal-title">Creative Portfolio</div>
+      <div class="modal-body">Choose your creative field:</div>
+      <div class="creative-choices">
+        <a href="creative-video.html" class="creative-choice">
+          <span class="choice-icon">🎥</span>
+          <span class="choice-label">Video Editing</span>
+        </a>
+        <a href="creative-photo.html" class="creative-choice">
+          <span class="choice-icon">📷</span>
+          <span class="choice-label">Photo Editing</span>
+        </a>
+      </div>
+      <button class="modal-close" onclick="closeCreativeModalDirect()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    // Open creative modal function
+    function openCreativeModal() {
+      document.getElementById('creative-modal').classList.add('active');
+    }
+
+    // Creative modal handling for nav
+    document.querySelectorAll('.nav-section[data-section="creative"]').forEach(section => {
+      section.addEventListener('click', openCreativeModal);
+    });
+
+    function closeCreativeModal(e) {
+      if (e.target === document.getElementById('creative-modal')) closeCreativeModalDirect();
+    }
+
+    function closeCreativeModalDirect() {
+      document.getElementById('creative-modal').classList.remove('active');
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeCreativeModalDirect();
+    });
+  </script>
 </body>
 </html>

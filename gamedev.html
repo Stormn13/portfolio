@@ -130,11 +130,14 @@
   </div>
 
   <script>
-    // Creative modal handling
+    // Open creative modal function
+    function openCreativeModal() {
+      document.getElementById('creative-modal').classList.add('active');
+    }
+
+    // Creative modal handling for nav
     document.querySelectorAll('.nav-section[data-section="creative"]').forEach(section => {
-      section.addEventListener('click', () => {
-        document.getElementById('creative-modal').classList.add('active');
-      });
+      section.addEventListener('click', openCreativeModal);
     });
 
     function closeCreativeModal(e) {

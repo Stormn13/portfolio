@@ -23,7 +23,7 @@
 
   <!-- Navigation Bar -->
   <nav class="navbar">
-    <a href="index.html" class="nav-name"> <span>Akshat Sharma</span></a>
+    <a href="index.html" class="nav-name">Akshat <span>Sharma</span></a>
     
     <div class="nav-sections">
       <a href="iot.html" class="nav-section active">IoT</a>
@@ -130,11 +130,14 @@
   </div>
 
   <script>
-    // Creative modal handling
+    // Open creative modal function
+    function openCreativeModal() {
+      document.getElementById('creative-modal').classList.add('active');
+    }
+
+    // Creative modal handling for nav
     document.querySelectorAll('.nav-section[data-section="creative"]').forEach(section => {
-      section.addEventListener('click', () => {
-        document.getElementById('creative-modal').classList.add('active');
-      });
+      section.addEventListener('click', openCreativeModal);
     });
 
     function closeCreativeModal(e) {
