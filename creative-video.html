@@ -39,11 +39,6 @@
 
   <!-- Page Header -->
   <header class="page-header">
-    <div class="page-eyebrow">
-      <span class="eyebrow-line"></span>
-      <span class="eyebrow-text">Projects</span>
-      <span class="eyebrow-line right"></span>
-    </div>
     <h1 class="page-title">Video <span>Editing</span></h1>
     <p class="page-subtitle">Telling compelling stories through dynamic motion and visual storytelling</p>
   </header>
@@ -51,58 +46,26 @@
   <!-- Projects List -->
   <main class="projects-container">
     
-    <article class="project-card">
+    <article class="project-card" onclick="openDrawer(this)" data-type="video" data-media="projects/video/180dc teaser for a podcast/180dc teaser v6.mp4" data-title="180dc Teaser for a Podcast">
       <div class="project-image">
         <div class="project-image-placeholder">🎬</div>
       </div>
       <div class="project-content">
-        <h2 class="project-title">Brand Documentary</h2>
+        <h2 class="project-title">180dc Teaser for a Podcast</h2>
         <p class="project-description">
-          A 10-minute documentary for a tech startup showcasing their journey from garage invention 
-          to industry leader. Includes interview segments, b-roll footage, and motion graphics 
-          to create an inspiring narrative for potential investors.
+          A high-energy teaser crafted for 180 Degrees Consulting, highlighting the journey of the founders of Bhagg Club, Delhi. I curated the most captivating moments from their full podcast, applied a vibrant color grade to the A-roll, and seamlessly integrated dynamic B-roll clips to keep viewers completely hooked from start to finish.
         </p>
       </div>
     </article>
 
-    <article class="project-card">
+    <article class="project-card" onclick="openDrawer(this)" data-type="video" data-media="projects/video/srijan tresure hunt cinematic video/srijan_tresure_hunt.mp4" data-title="Srijan Treasure Hunt Cinematic Video">
       <div class="project-image">
         <div class="project-image-placeholder">🎥</div>
       </div>
       <div class="project-content">
-        <h2 class="project-title">Product Launch Trailer</h2>
+        <h2 class="project-title">Srijan Treasure Hunt Cinematic Video</h2>
         <p class="project-description">
-          High-energy promotional video for a new smartphone release. Combines 3D product renders, 
-          kinetic typography, and sound design to create a cinematic trailer that generated 2M+ 
-          views on social media platforms.
-        </p>
-      </div>
-    </article>
-
-    <article class="project-card">
-      <div class="project-image">
-        <div class="project-image-placeholder">🎞️</div>
-      </div>
-      <div class="project-content">
-        <h2 class="project-title">Music Video Production</h2>
-        <p class="project-description">
-          Creative direction and editing for an indie artist's music video. Features color grading 
-          techniques, visual effects, and seamless transitions that complement the song's emotional 
-          arc. Shot on location with a small crew.
-        </p>
-      </div>
-    </article>
-
-    <article class="project-card">
-      <div class="project-image">
-        <div class="project-image-placeholder">📹</div>
-      </div>
-      <div class="project-content">
-        <h2 class="project-title">Event Highlights Reel</h2>
-        <p class="project-description">
-          A 3-minute highlights package from a tech conference. Captures key moments, speaker 
-          presentations, and audience reactions. Includes animated lower thirds, smooth transitions, 
-          and background music licensing.
+          A fully realized cinematic experience from concept to completion—I recorded, acted, and edited this treasure hunt video. By utilizing creative camera angles, rich color grading, and immersive cinematic sound design, I transformed raw footage into a seamless, engaging narrative that feels natural and invisible to the viewer.
         </p>
       </div>
     </article>
@@ -129,6 +92,22 @@
     </div>
   </div>
 
+  <!-- Drawer Overlay -->
+  <div class="drawer-overlay" id="project-drawer-overlay" onclick="closeDrawer(event)">
+    <div class="project-drawer" id="project-drawer" onclick="event.stopPropagation()">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="drawer-title">Project Title</h2>
+        <button class="drawer-close" onclick="closeDrawerDirect()">>></button>
+      </div>
+      <div class="drawer-content">
+        <p class="drawer-description" id="drawer-description">Project description goes here.</p>
+        <div class="drawer-media" id="drawer-media">
+          <!-- Media injected via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Open creative modal function
     function openCreativeModal() {
@@ -148,8 +127,52 @@
       document.getElementById('creative-modal').classList.remove('active');
     }
 
+    // Drawer handling
+    function openDrawer(cardElement) {
+      const title = cardElement.getAttribute('data-title');
+      const type = cardElement.getAttribute('data-type');
+      const media = cardElement.getAttribute('data-media'); // Can be JSON array for photos or string for video
+      const description = cardElement.querySelector('.project-description').innerText;
+
+      document.getElementById('drawer-title').innerText = title;
+      document.getElementById('drawer-description').innerText = description;
+      
+      const mediaContainer = document.getElementById('drawer-media');
+      mediaContainer.innerHTML = ''; // Clear previous media
+
+      if (type === 'video') {
+        mediaContainer.innerHTML = `<video controls loop src="${media}"></video>`;
+      } else if (type === 'photo') {
+        try {
+          const images = JSON.parse(media);
+          const gridHTML = '<div class="photo-grid">' + images.map(img => `<img src="${img}" alt="${title}">`).join('') + '</div>';
+          mediaContainer.innerHTML = gridHTML;
+        } catch(e) {
+          console.error("Invalid media array for photos");
+        }
+      }
+
+      document.getElementById('project-drawer-overlay').classList.add('active');
+    }
+
+    function closeDrawer(e) {
+      if (e.target === document.getElementById('project-drawer-overlay')) {
+        closeDrawerDirect();
+      }
+    }
+
+    function closeDrawerDirect() {
+      document.getElementById('project-drawer-overlay').classList.remove('active');
+      // Pause video when closing
+      const video = document.querySelector('#drawer-media video');
+      if (video) video.pause();
+    }
+
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeCreativeModalDirect();
+      if (e.key === 'Escape') {
+        closeCreativeModalDirect();
+        closeDrawerDirect();
+      }
     });
   </script>
 </body>

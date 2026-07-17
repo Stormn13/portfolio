@@ -39,11 +39,6 @@
 
   <!-- Page Header -->
   <header class="page-header">
-    <div class="page-eyebrow">
-      <span class="eyebrow-line"></span>
-      <span class="eyebrow-text">Projects</span>
-      <span class="eyebrow-line right"></span>
-    </div>
     <h1 class="page-title">Photo <span>Editing</span></h1>
     <p class="page-subtitle">Transforming raw images into striking visual art</p>
   </header>
@@ -51,58 +46,39 @@
   <!-- Projects List -->
   <main class="projects-container">
     
-    <article class="project-card">
+    <article class="project-card" onclick="openDrawer(this)" data-type="photo" data-media='["projects/images/PhotoWalk at CP/Shots/Raw/1.jpeg","projects/images/PhotoWalk at CP/Shots/Raw/2.jpeg","projects/images/PhotoWalk at CP/Shots/Raw/3.jpeg","projects/images/PhotoWalk at CP/Shots/Raw/4.jpeg","projects/images/PhotoWalk at CP/Shots/Raw/5.jpeg","projects/images/PhotoWalk at CP/Shots/Raw/6.jpeg"]' data-title="PhotoWalk at CP">
       <div class="project-image">
-        <div class="project-image-placeholder">📷</div>
+        <img src="projects/images/PhotoWalk at CP/Shots/Raw/1.jpeg" style="width:100%; height:100%; object-fit:cover;" alt="Preview">
       </div>
       <div class="project-content">
-        <h2 class="project-title">Portrait Retouching</h2>
+        <h2 class="project-title">PhotoWalk at CP</h2>
         <p class="project-description">
-          Professional portrait editing for a fashion brand's campaign. Includes skin retouching, 
-          color correction, lighting adjustments, and background enhancement while maintaining a 
-          natural look that preserves the subject's authentic features.
+          A collection of candid street photography and urban exploration shots captured during a photowalk at Connaught Place.
         </p>
       </div>
     </article>
 
-    <article class="project-card">
+    <article class="project-card" onclick="openDrawer(this)" data-type="photo" data-media='["projects/images/PhotWalk at Haus Khas Fort/Shots/Raw/1.jpeg","projects/images/PhotWalk at Haus Khas Fort/Shots/Raw/2.jpeg","projects/images/PhotWalk at Haus Khas Fort/Shots/Raw/3.jpeg","projects/images/PhotWalk at Haus Khas Fort/Shots/Raw/4.jpeg","projects/images/PhotWalk at Haus Khas Fort/Shots/Raw/5.jpeg","projects/images/PhotWalk at Haus Khas Fort/Shots/Raw/6.jpeg","projects/images/PhotWalk at Haus Khas Fort/Shots/Raw/7.jpeg","projects/images/PhotWalk at Haus Khas Fort/Shots/Raw/8.jpeg","projects/images/PhotWalk at Haus Khas Fort/Shots/Raw/9.jpeg"]' data-title="PhotWalk at Haus Khas Fort">
       <div class="project-image">
-        <div class="project-image-placeholder">🏔️</div>
+        <img src="projects/images/PhotWalk at Haus Khas Fort/Shots/Raw/1.jpeg" style="width:100%; height:100%; object-fit:cover;" alt="Preview">
       </div>
       <div class="project-content">
-        <h2 class="project-title">Landscape Enhancement</h2>
+        <h2 class="project-title">PhotoWalk at Haus Khas Fort</h2>
         <p class="project-description">
-          Post-processing for travel photography portfolio. Combines exposure bracketing, HDR merging, 
-          and selective color grading to bring out the best in landscape shots. Creates dramatic 
-          skies and enhances natural textures.
+          Exploring the historical architecture and natural textures of the Haus Khas Fort ruins through photography.
         </p>
       </div>
     </article>
 
-    <article class="project-card">
-      <div class="project-image">
-        <div class="project-image-placeholder">✨</div>
-      </div>
-      <div class="project-content">
-        <h2 class="project-title">Product Photography</h2>
-        <p class="project-description">
-          E-commerce product image editing for a lifestyle brand. Focuses on consistent color 
-          accuracy, shadow removal, background cleanup, and detail enhancement. Optimized for 
-          both web and print catalog usage.
-        </p>
-      </div>
-    </article>
 
-    <article class="project-card">
+    <article class="project-card" onclick="openDrawer(this)" data-type="photo-collection" data-media='[{"heading":"Delhi Metro","desc":"Random aesthetic shots capturing the daily commute, leading lines, and transit culture of the Delhi Metro.","images":["projects/images/Best Random Shots Taken/Delhi Metro/Raw/IMG_1215.JPG","projects/images/Best Random Shots Taken/Delhi Metro/Raw/WhatsApp Image 2026-07-13 at 1.50.19 AM(1).jpeg","projects/images/Best Random Shots Taken/Delhi Metro/Raw/WhatsApp Image 2026-07-13 at 1.50.20 AM(1).jpeg"]},{"heading":"City Signs","desc":"A spotlight on interesting neon glows and typography found in urban cityscapes.","images":["projects/images/Best Random Shots Taken/City Signs/Raw/WhatsApp Image 2026-07-04 at 3.13.47 AM(1).jpeg"]},{"heading":"Night Shots","desc":"Atmospheric night photography playing with low light, long exposures, and street lamps.","images":["projects/images/Best Random Shots Taken/Night Shots/Raw/WhatsApp Image 2026-07-13 at 1.50.19 AM(2).jpeg","projects/images/Best Random Shots Taken/Night Shots/Raw/WhatsApp Image 2026-07-13 at 1.50.19 AM.jpeg","projects/images/Best Random Shots Taken/Night Shots/Raw/WhatsApp Image 2026-07-13 at 1.50.20 AM.jpeg"]}]' data-title="Best Random Shots Taken">
       <div class="project-image">
-        <div class="project-image-placeholder">🌙</div>
+        <img src="projects/images/Best Random Shots Taken/Night Shots/Raw/WhatsApp Image 2026-07-13 at 1.50.19 AM.jpeg" style="width:100%; height:100%; object-fit:cover;" alt="Preview">
       </div>
       <div class="project-content">
-        <h2 class="project-title">Night Photography Series</h2>
+        <h2 class="project-title">Best Random Shots Taken</h2>
         <p class="project-description">
-          A series of cityscape and astrophotography edits. Features long exposure blending, star 
-          trail creation, light painting effects, and dramatic color grading to transform night 
-          shots into mesmerizing visual experiences.
+          A curated collection of my best random shots across various themes, including Delhi Metro commutes, luminous city signs, and atmospheric night photography.
         </p>
       </div>
     </article>
@@ -129,6 +105,22 @@
     </div>
   </div>
 
+  <!-- Drawer Overlay -->
+  <div class="drawer-overlay" id="project-drawer-overlay" onclick="closeDrawer(event)">
+    <div class="project-drawer" id="project-drawer" onclick="event.stopPropagation()">
+      <div class="drawer-header">
+        <h2 class="drawer-title" id="drawer-title">Project Title</h2>
+        <button class="drawer-close" onclick="closeDrawerDirect()">>></button>
+      </div>
+      <div class="drawer-content">
+        <p class="drawer-description" id="drawer-description">Project description goes here.</p>
+        <div class="drawer-media" id="drawer-media">
+          <!-- Media injected via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Open creative modal function
     function openCreativeModal() {
@@ -148,8 +140,94 @@
       document.getElementById('creative-modal').classList.remove('active');
     }
 
+    // Drawer handling
+    function openDrawer(cardElement) {
+      const title = cardElement.getAttribute('data-title');
+      const type = cardElement.getAttribute('data-type');
+      const media = cardElement.getAttribute('data-media'); // Can be JSON array for photos or string for video
+      const description = cardElement.querySelector('.project-description').innerText;
+
+      document.getElementById('drawer-title').innerText = title;
+      document.getElementById('drawer-description').innerText = description;
+      
+      const mediaContainer = document.getElementById('drawer-media');
+      mediaContainer.innerHTML = ''; // Clear previous media
+
+      if (type === 'video') {
+        mediaContainer.innerHTML = `<video controls loop src="${media}"></video>`;
+      } else if (type === 'photo') {
+        try {
+          const images = JSON.parse(media);
+          let gridHTML = '<div class="photo-grid">';
+          images.forEach(img => {
+            gridHTML += `
+              <div class="photo-row">
+                <div class="photo-col">
+                  <div class="photo-col-label">Raw</div>
+                  <img src="${img}" alt="${title}">
+                </div>
+                <div class="photo-col">
+                  <div class="photo-col-label">Edited</div>
+                  <div class="placeholder-edited">Edit coming soon</div>
+                </div>
+              </div>
+            `;
+          });
+          gridHTML += '</div>';
+          mediaContainer.innerHTML = gridHTML;
+        } catch(e) { console.error(e); }
+      } else if (type === 'photo-collection') {
+        try {
+          const sections = JSON.parse(media);
+          let gridHTML = '<div class="photo-grid">';
+          sections.forEach(sec => {
+            gridHTML += `
+              <div class="drawer-sub-section">
+                <h3 class="drawer-sub-heading">${sec.heading}</h3>
+                <p class="drawer-sub-desc">${sec.desc}</p>
+            `;
+            sec.images.forEach(img => {
+              gridHTML += `
+                <div class="photo-row" style="margin-bottom: 2rem;">
+                  <div class="photo-col">
+                    <div class="photo-col-label">Raw</div>
+                    <img src="${img}" alt="${sec.heading}">
+                  </div>
+                  <div class="photo-col">
+                    <div class="photo-col-label">Edited</div>
+                    <div class="placeholder-edited">Edit coming soon</div>
+                  </div>
+                </div>
+              `;
+            });
+            gridHTML += `</div>`;
+          });
+          gridHTML += '</div>';
+          mediaContainer.innerHTML = gridHTML;
+        } catch(e) { console.error(e); }
+      }
+
+      document.getElementById('project-drawer-overlay').classList.add('active');
+    }
+
+    function closeDrawer(e) {
+      if (e.target === document.getElementById('project-drawer-overlay')) {
+        closeDrawerDirect();
+      }
+    }
+
+    function closeDrawerDirect() {
+      document.getElementById('project-drawer-overlay').classList.remove('active');
+      // Pause video when closing
+      const video = document.querySelector('#drawer-media video');
+      if (video) video.pause();
+    }
+
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeCreativeModalDirect();
+      if (e.key === 'Escape') {
+        closeCreativeModalDirect();
+        closeDrawerDirect();
+      }
     });
   </script>
 </body>
