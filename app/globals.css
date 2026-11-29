@@ -212,7 +212,8 @@ a {
   height: 28%;
   min-height: 160px;
 }
-.wallpaper-train {
+.wallpaper-train,
+.wallpaper-meadow {
   height: 30%;
 }
 @media (max-width: 767px) {
