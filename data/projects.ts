@@ -170,6 +170,42 @@ export const projects: Project[] = [
     },
   },
   {
+    id: "banana-sense",
+    title: "BananaSense AI",
+    category: "ai",
+    tier: "flagship",
+    period: "Nov 2026",
+    status: "LIVE",
+    team: "Team of 2",
+    summary: "Banana ripeness grader: a CNN sorts one photo into Green, Semi-ripe, Ripe or Overripe, and the API adds a shelf-life estimate. I built the backend, the frontend and the deployment.",
+    stack: ["FastAPI", "Python", "NumPy", "React", "Vite", "Tailwind CSS", "TensorFlow/Keras (team)", "Vercel"],
+    repo: "https://github.com/Stormn13/Banana-Sense-Ai",
+    demo: "https://banana-sense-ai-ashen.vercel.app/",
+    caseStudy: {
+      overview:
+        "BananaSense AI tells you when a banana is ready to eat from a single photo. A custom CNN grades it into one of four ripeness stages with a confidence score, and the API turns that grade into how many days it has left and what to do with it.",
+      architecture: [
+        "Custom CNN (128×128 input, 4 classes) trained in TensorFlow/Keras, 94.31% test accuracy; CNN, improved-CNN and MobileNetV2 variants were compared before the final pick.",
+        "FastAPI backend: POST /api/predict takes an image and returns the class, confidence, shelf-life days and advice.",
+        "TensorFlow exceeds Vercel's Python function size limit, so production runs the same CNN in plain NumPy from exported weights; the export script checks the NumPy forward pass against TensorFlow.",
+        "React + Vite + Tailwind frontend and the API deployed as one Vercel project: two services on the same domain.",
+      ],
+      features: [
+        "Four ripeness stages with a confidence score.",
+        "Rule-based shelf-life estimate (7 / 4 / 2 / 0 days) with advice for each stage.",
+        "Stateless prediction: uploaded photos are never written to disk.",
+      ],
+      myPart: [
+        "FastAPI backend: routes, schemas, and the prediction, shelf-life and storage services.",
+        "React frontend for the grading demo.",
+        "Vercel deployment, including the NumPy inference path and weight-export script that let the model run without TensorFlow.",
+        "Repo cleanup: untracked build artifacts and added missing server dependencies.",
+      ],
+      note: "Dataset preparation and model training were done by my teammate.",
+      images: [{ src: "/case/banana-sense/screen.webp", alt: "BananaSense AI live app: photo drop zone and the four-stage ripeness scale" }],
+    },
+  },
+  {
     id: "coffee-okf",
     title: "coffee-okf",
     category: "ai",
