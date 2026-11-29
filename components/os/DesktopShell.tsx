@@ -8,6 +8,7 @@ import { Taskbar } from "./Taskbar";
 import { usePrefs } from "./prefs";
 import { CityWallpaper } from "./CityWallpaper";
 import { GrassWallpaper } from "./GrassWallpaper";
+import { TrainWallpaper } from "./TrainWallpaper";
 import {
   OSContext,
   useOS,
@@ -163,6 +164,7 @@ export function DesktopShell() {
         <main className="desktop" id="desktop" tabIndex={-1}>
           {theme === "mono" && <CityWallpaper />}
           {theme === "green" && <GrassWallpaper />}
+          {theme === "amber" && <TrainWallpaper />}
           <Hero />
           <DesktopIcons />
           {state.wins.map((w) => {
