@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 
-export const THEMES = ["amber", "green", "mono"] as const;
+export const THEMES = ["mono", "amber", "green"] as const;
 export type Theme = (typeof THEMES)[number];
 
 const listeners = new Set<() => void>();
@@ -14,7 +14,7 @@ const emit = () => listeners.forEach((fn) => fn());
 
 const read = () => {
   const ds = document.documentElement.dataset;
-  return `${ds.theme ?? "amber"}|${ds.crt ?? "on"}`;
+  return `${ds.theme ?? "mono"}|${ds.crt ?? "on"}`;
 };
 
 function write(key: "theme" | "crt", value: string) {
@@ -27,7 +27,7 @@ function write(key: "theme" | "crt", value: string) {
 
 /** Theme + CRT FX live on <html data-theme data-crt>, set before first paint by the inline script in layout.tsx. */
 export function usePrefs() {
-  const snap = useSyncExternalStore(subscribe, read, () => "amber|on");
+  const snap = useSyncExternalStore(subscribe, read, () => "mono|on");
   const [theme, crt] = snap.split("|") as [Theme, string];
   return {
     theme,

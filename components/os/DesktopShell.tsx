@@ -6,6 +6,7 @@ import { PixelIcon } from "./PixelIcon";
 import { RetroWindow } from "./RetroWindow";
 import { Taskbar } from "./Taskbar";
 import { usePrefs } from "./prefs";
+import { CityWallpaper } from "./CityWallpaper";
 import {
   OSContext,
   useOS,
@@ -141,6 +142,7 @@ export function DesktopShell() {
     [open],
   );
 
+  const { theme } = usePrefs();
   const api: OSApi = useMemo(() => ({ state, mode, open, openProject, dispatch }), [state, mode, open, openProject, dispatch]);
 
   return (
@@ -158,6 +160,7 @@ export function DesktopShell() {
         </a>
         <MobileStatus />
         <main className="desktop" id="desktop" tabIndex={-1}>
+          {theme === "mono" && <CityWallpaper />}
           <Hero />
           <DesktopIcons />
           {state.wins.map((w) => {
