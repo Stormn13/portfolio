@@ -207,6 +207,11 @@ a {
   z-index: -1;
   pointer-events: none;
 }
+.wallpaper-bottom {
+  top: auto;
+  height: 28%;
+  min-height: 160px;
+}
 @media (max-width: 767px) {
   .wallpaper {
     position: fixed;
