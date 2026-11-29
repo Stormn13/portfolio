@@ -7,6 +7,7 @@ import { RetroWindow } from "./RetroWindow";
 import { Taskbar } from "./Taskbar";
 import { usePrefs } from "./prefs";
 import { CityWallpaper } from "./CityWallpaper";
+import { GrassWallpaper } from "./GrassWallpaper";
 import {
   OSContext,
   useOS,
@@ -161,6 +162,7 @@ export function DesktopShell() {
         <MobileStatus />
         <main className="desktop" id="desktop" tabIndex={-1}>
           {theme === "mono" && <CityWallpaper />}
+          {theme === "green" && <GrassWallpaper />}
           <Hero />
           <DesktopIcons />
           {state.wins.map((w) => {
