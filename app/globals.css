@@ -1,7 +1,6 @@
 @import "tailwindcss";
 
 /* ───────────────────────── Phosphor themes ───────────────────────── */
-:root,
 :root[data-theme="amber"] {
   --bg: #120d05;
   --surface: #1c1408;
@@ -20,13 +19,14 @@
   --glow: rgba(51, 255, 102, 0.33);
   --scan: rgba(0, 0, 0, 0.55);
 }
+:root,
 :root[data-theme="mono"] {
-  --bg: #0d1117;
-  --surface: #161b22;
-  --fg: #e6edf3;
-  --muted: #8b939e;
-  --hi: #58a6ff;
-  --glow: rgba(230, 237, 243, 0.22);
+  --bg: #1b1b1c;
+  --surface: #202021;
+  --fg: #ececec;
+  --muted: #9a9a9a;
+  --hi: #ffffff;
+  --glow: rgba(236, 236, 236, 0.22);
   --scan: rgba(0, 0, 0, 0.45);
 }
 
@@ -197,6 +197,20 @@ a {
   flex: 1;
   min-height: 0;
   overflow: hidden;
+}
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -1;
+  pointer-events: none;
+}
+@media (max-width: 767px) {
+  .wallpaper {
+    position: fixed;
+  }
 }
 .desktop-icons {
   position: absolute;

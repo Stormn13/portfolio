@@ -34,7 +34,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-theme="amber" data-crt="on" className={`${mono.variable} ${pixel.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="mono" data-crt="on" className={`${mono.variable} ${pixel.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: PREFS_BOOT_SCRIPT }} />
       </head>
