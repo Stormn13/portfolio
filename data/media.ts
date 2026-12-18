@@ -9,7 +9,7 @@ export type Video =
   | { id: string; kind: "file"; title: string; description: string; src: string; sizeMB: number }
   | { id: string; kind: "youtube"; title: string; description: string; youtubeId: string; url: string };
 
-export type ResumeKey = "ai" | "gamedev" | "iot";
+export type ResumeKey = "master" | "ai" | "gamedev" | "iot";
 
 const data = generated as unknown as { photos: PhotoGroup[]; videos: Video[]; resumes: ResumeKey[] };
 
@@ -18,6 +18,7 @@ export const videos = data.videos;
 export const resumes = data.resumes;
 
 export const RESUME_LABEL: Record<ResumeKey, string> = {
+  master: "MASTER",
   ai: "AI / LLM",
   gamedev: "GAME DEV",
   iot: "IoT",
