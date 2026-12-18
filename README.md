@@ -19,7 +19,7 @@ Both commands first run `scripts/build-media.mjs`, which turns the folders under
 | Projects and case studies | `data/projects.ts` |
 | Name, links, experience, awards, roles | `data/profile.ts` |
 | Skills | `data/skills.ts` |
-| Résumé PDFs | `public/resume/ai.pdf`, `gamedev.pdf`, `iot.pdf`. Each download button appears only when its file exists. |
+| Résumé PDFs | `public/resume/master.pdf`, `ai.pdf`, `gamedev.pdf`, `iot.pdf`. Each download button appears only when its file exists. |
 | Case-study images | `public/case/<project-id>/` and the project's `caseStudy.images` |
 
 ### Adding photos

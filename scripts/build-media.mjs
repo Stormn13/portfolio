@@ -15,7 +15,7 @@
 //
 // Description.txt: an optional first line "title: Display Name", then the text.
 //
-// RESUMES — any of public/resume/{ai,gamedev,iot}.pdf that exist are listed.
+// RESUMES — any of public/resume/{master,ai,gamedev,iot}.pdf that exist are listed.
 //
 // Output: public/media/** (WebP copies + videos) and data/media.generated.json.
 // Both are generated, gitignored, and rebuilt on `npm run dev` / `npm run build`.
@@ -203,7 +203,7 @@ async function buildVideos() {
 
 async function buildResumes() {
   const out = [];
-  for (const key of ["ai", "gamedev", "iot"]) {
+  for (const key of ["master", "ai", "gamedev", "iot"]) {
     if (existsSync(path.join(RESUME_DIR, `${key}.pdf`))) out.push(key);
   }
   return out;
